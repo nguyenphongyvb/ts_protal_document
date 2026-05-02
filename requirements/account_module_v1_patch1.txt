@@ -1,0 +1,131 @@
+PATCH 1 – Thiết kế kỳ kế toán, hiệu năng và tìm kiếm theo khoảng thời gian tùy ý
+
+═══════════════════════════════════════════════
+I. VẤN ĐỀ VỚI THIẾT KẾ CŨ
+═══════════════════════════════════════════════
+- acc_ledger lưu opening + closing từng tháng → sửa tháng T phải propagate
+  sang tất cả tháng sau → phức tạp, dễ mất nhất quán.
+- acc_opening_balances lưu A theo từng fiscal_year → sửa 2025 không tự
+  cập nhật A_2026 → sai số dư.
+
+═══════════════════════════════════════════════
+II. THIẾT KẾ MỚI – CẤU TRÚC BẢNG
+═══════════════════════════════════════════════
+
+1. acc_opening_balances
+   - Chỉ lưu MỘT bản ghi cho mỗi (account_id, branch_id):
+     số dư ban đầu khi bắt đầu dùng phần mềm (A_initial).
+   - Xóa cột fiscal_year khỏi bảng và khỏi UNIQUE key.
+   - Không bao giờ tạo thêm bản ghi mới khi kết thúc năm.
+   - Cột: account_id, branch_id, opening_debit, opening_credit, note, created_at
+
+2. acc_ledger (phát sinh tháng)
+   - Lưu: account_id, branch_id, fiscal_year, fiscal_period,
+           period_debit, period_credit
+   - XÓA các cột: opening_debit, opening_credit, closing_debit, closing_credit
+   - Mỗi dòng = tổng phát sinh nợ/có trong tháng đó (tính từ acc_transactions)
+   - UNIQUE(account_id, branch_id, fiscal_year, fiscal_period)
+   - INDEX(account_id, branch_id, fiscal_year, fiscal_period)  ← bắt buộc
+
+3. acc_year_snapshots (cache hiệu năng – tùy chọn)
+   - Lưu số dư cuối năm sau khi close year, dùng làm điểm bắt đầu tính nhanh.
+   - Cột: account_id, branch_id, fiscal_year,
+           snapshot_debit, snapshot_credit, created_at
+   - Chỉ tạo khi kết thúc năm (year-end closing).
+   - Có thể rebuild lại bất cứ lúc nào từ A_initial + acc_ledger → an toàn.
+
+═══════════════════════════════════════════════
+III. LOGIC TÍNH TOÁN
+═══════════════════════════════════════════════
+
+──────────────────────────────────────────────
+3.1. Tính đầu kỳ của một THÁNG M (tháng Y/MM)
+──────────────────────────────────────────────
+Không có snapshot:
+  Opening(M) = A_initial
+             + SUM(period_debit - period_credit)
+               FROM acc_ledger
+               WHERE (fiscal_year, fiscal_period) < (Y, MM)
+
+Có snapshot (tối ưu):
+  S = snapshot cuối năm gần nhất trước tháng M
+  Opening(M) = S.snapshot_net
+             + SUM(period_debit - period_credit)
+               FROM acc_ledger
+               WHERE fiscal_year = S.fiscal_year + 1 .. Y
+                 AND (fiscal_year, fiscal_period) < (Y, MM)
+  → SUM tối đa 11 rows thay vì 120 rows.
+
+──────────────────────────────────────────────
+3.2. Tính theo KHOẢNG THỜI GIAN TÙY Ý [a, b]
+     (a, b là ngày bất kỳ, có thể cắt ngang tháng)
+──────────────────────────────────────────────
+Ký hiệu:
+  M_a = tháng chứa ngày a  (ví dụ: a = 15/03/2025 → M_a = 2025/03)
+
+Bước 1 – Tính đầu kỳ tại ngày a:
+  opening_at_a = Opening(M_a)                    [dùng công thức 3.1]
+               + SUM(debit - credit)
+                 FROM acc_transactions
+                 WHERE account_id = ?
+                   AND date >= ngày_đầu_tháng(M_a)
+                   AND date < a                  ← phần đầu tháng trước a
+
+Bước 2 – Tính phát sinh trong kỳ [a, b]:
+  period_debit  = SUM(debit)  FROM acc_transactions WHERE date BETWEEN a AND b
+  period_credit = SUM(credit) FROM acc_transactions WHERE date BETWEEN a AND b
+
+Bước 3 – Tính cuối kỳ:
+  closing_at_b = opening_at_a + period_debit - period_credit
+
+Lưu ý:
+  - Nếu a trùng đầu tháng → bước 1 phần acc_transactions = 0, đơn giản hóa về 3.1.
+  - Nếu a và b cùng tháng → period lấy hoàn toàn từ acc_transactions.
+  - Nếu a và b khác tháng → tháng đầu/cuối lấy từ acc_transactions,
+    các tháng giữa lấy từ acc_ledger (nhanh hơn).
+
+──────────────────────────────────────────────
+3.3. Báo cáo theo QUÝ hoặc NĂM
+──────────────────────────────────────────────
+  Chỉ cần cộng dồn acc_ledger các tháng trong quý/năm.
+  Không cần bảng riêng cho quý/năm.
+
+  Opening(Quý Q) = Opening(tháng đầu tiên của Q)  [dùng 3.1]
+  Period(Quý Q)  = SUM(acc_ledger WHERE fiscal_period IN quý Q)
+  Closing(Quý Q) = Opening(Q) + Period(Q)
+
+──────────────────────────────────────────────
+3.4. Khi thêm / sửa / xóa nghiệp vụ
+──────────────────────────────────────────────
+  - Chỉ recalculate period_debit/credit của tháng chứa nghiệp vụ đó.
+  - KHÔNG propagate sang tháng/năm khác.
+  - Các tháng sau tự tính đúng nhờ công thức on-the-fly.
+  - Nếu dùng snapshot: invalidate snapshot của năm bị ảnh hưởng để rebuild.
+
+──────────────────────────────────────────────
+3.5. Kết thúc năm (year-end closing)
+──────────────────────────────────────────────
+  1. Đóng kỳ: acc_periods.status = 'CLOSED' cho 12 tháng của năm.
+  2. Tạo bút toán kết chuyển (KC) vào acc_vouchers / acc_transactions.
+  3. Tạo snapshot vào acc_year_snapshots (cache hiệu năng).
+  4. KHÔNG lưu A_next_year vào acc_opening_balances.
+
+═══════════════════════════════════════════════
+IV. YÊU CẦU INDEX
+═══════════════════════════════════════════════
+acc_ledger:
+  INDEX (account_id, branch_id, fiscal_year, fiscal_period)
+
+acc_transactions:
+  INDEX (account_id, branch_id, transaction_date)
+  INDEX (voucher_id)
+
+acc_year_snapshots:
+  UNIQUE (account_id, branch_id, fiscal_year)
+
+
+═══════════════════════════════════════════════
+V. FILE CẦN CẬP NHẬT
+═══════════════════════════════════════════════
+- Đọc : report\modules\accounts\v1_1
+- Lưu cập nhật các file mới: report\modules\accounts\v1_2

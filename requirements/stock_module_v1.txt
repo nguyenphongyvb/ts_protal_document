@@ -1,0 +1,34 @@
+viết module stock
+I. Tham khảo
+xem report\general\software_report_v3.md và report\general\database_report_v3.md, references\kiotapi.docx
+II. một số phân tích:
+- thiết kế cơ sở dữ liệu kho giống với kiotapi.
+- ở file report có đổi tên bảng và trường cho dễ đọc 
+- Mỗi đơn vị hay thuộc tính đều có mã sản phẩm riêng:
+-- với mỗi unit khác nhau sản phẩm sẽ có ảnh khác nhau
+-- với mỗi tổ hợp attr khác nhau sẽ có các thuộc tính khác nhau
+-- phải có danh sách các thuộc tính được tạo sẳn
+-- phải có danh sách các unit được tạo sẳn
+-- một sản phẩm khi tạo xong phải có một tổ hợp các sản phẩm con khác nhau, nhưng có một master gốc.
+- Mỗi chi nhánh được tính là một kho:
+- Một số nghiệp vụ phát sinh liên quan tới module kế toán, làm sao liên kế với module đó để lấy nghiệp vụ(hoặc tài khoản), và gởi nghiệp vụ(tài khoản) qua đó để kiểm tra?
+- Kho phải có ràng buộc constraits với kho hàng nhé, như hai đơn bán cùng lúc thì sao, bạn có kinh nghiệm bổ xung giúp mình nhé
+III. Phân tích
+- bạn căn cứ vào mục 1 và mục 2 để phân tích ra giải pháp toàn vẹn
+- dựa vào tri thức quy chuẩn mà bạn đang có để điều chỉnh, bổ xung thêm cho đầy đủ.
+- hãy phân tích và đưa ra những thứ sau(thiết kế hướng đối tượng):
+--mô tả lại chi tiết chức năng người dùng.
+--bảng phân tích nghiệp vụ và các ràng buộc
+--quy trình của chức năng này
+-- các hàm logic tính toán nếu có.
+--các đối tượng liên quan, thành phần mỗi đối tượng và mối tương quan giữa chúng.
+--cơ sở dữ liệu chi tiết. bảng biểu, quan hệ, ràng buộc, và đánh giá chuẩn
+--các trường hợp kiểm thử cho module này.
+--phân tích permission của module theo các cấp module, chức năng, hành động(event?) để sau này tích hợp auditlog.
+
+IV. Xuất report
+folder luu trữ: report\modules\stock\v1_1 cho _v1, phân bổ vào các file (bạn có thể đề xuất thêm các file khác nếu thấy cần thiết)
+- 01_functional_spec_v1.md: Tài liệu mô tả về các chức năng module và quy trình và ràng buộc chức năng, phân tích quyền.
+- 02_object_model_v1.md: Tài liệu lớp đối tượng.
+- 03_business_analysis_v1.md: Tài liệu phân tích nghiệp vụ và các ràng buộc, logic tính toán.
+- 04_database_design_v1.md: Tài liệu thiết kế cơ sở dữ liệu và đánh giá chuẩn.

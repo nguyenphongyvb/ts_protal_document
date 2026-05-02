@@ -1,0 +1,14 @@
+I. hiện tại trang tuyết sơn đang sử dụng api của trang kiotviet
+- bạn tham khảo references\kiotapi.docx để xem thông tin của kiotviet nhé.
+- bạn xem code ở references\app\Services\KiotViet , references\app\Services\Webhook về tuyết sơn xử lý api lấy từ kiotviet.
+- references\ho45932_home.sql xem phần production để hiểu cấu trúc lưu trữ dữ liệu ở tuyết sơn.
+==================
+II. Mình muốn dùng hệ thống dự kiến để cấp API tương tự
+- đọc report\software_report_v2.md để hiểu mô tả hệ thống dự kiến
+- đọc report\database_report_v2.md để hiểu dữ liệu của hệ thống hiện tại.
+======
+III. Đề xuất, sau khi xem:
+- Đánh giá mức độ phù hợp của hệ thống dự kiến với hệ api này
+- Những đề xuất chính cần bổ xung, chỉnh sửa hệ thống dự kiến để đáp ứng điều này
+- Những chỉnh sửa chi tiết, đủ để sau này đọc vào biết mình sẽ chỉnh sửa những gì (Phục vụ cho cập nhật các file report\ sau này)
+- Xuất file api_report_v1.md lưu ở report/ giúp mình.   

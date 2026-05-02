@@ -1,0 +1,60 @@
+I. Version gốc
+- Tham khảo report\general\v1_1
+- Đây là folder chứa tài liệu hiện tại.
+II. Một số cập nhật bổ xung
+- Các file đặt tả, phải có giải thích các thuật ngữ, nhiều chỗ ghi không hiểu lắm.
+- Module SYS:
+-- Tổ chức có một hoặc nhiều chi nhánh
+-- Mỗi chi nhánh có một hoặc nhiều kho, một kho thuộc về một chi nhánh.
+-- Có phân chia những nhóm custom profile (sau này dùng trong báo giá, lương....)
+-- profile đa loại, entity_type, type_code, group
+- Module USR:
+-- Phân quyền theo cấp độ toàn tổ chức hoặc theo danh sách branches.
+-- Phân quyên user theo các nhóm user thuộc về.
+-- mỗi user có thể có các quyền custom.
+-- Đối với sản phẩm, có phân quyền đặt biệt, là cập nhật ảnh, cập nhật toàn bộ.
+- Module ACC:
+-- Phân cấp tài khoản tối đa 4 cấp, lấy 4 cấp mặt định trong nghị định 99. nhưng các tài khoản cấp 4 được hiệu chỉnh.
+-- acc_transaction_types, acc_transaction_type_accounts là những thứ cần phải thêm vào, để hiệu chỉnh nhập thủ công các nghiệp vụ ngoài ứng dụng.
+-- acc_event_mappings phải đảm bảo có phân biệt giữa sale tiền mặt/sale công nợ, sale ngân hàng...., để khi nghe event biết chính xác loại tài khoản nào điều chỉnh.
+- Module IVN
+-- Bảng giá bao gồm bảng giá chung, và bảng giá được tạo ra và cấu hình theo nhóm khách hàng, nhóm nhân viên, chi nhánh được tạo ra trong module SYS
+-- Phiếu nhập kho và phiếu xuất kho có cơ chế nào cho hủy khi đã xác nhận nhập kho không? phải đảm bảo nhất quán và tính linh động!
+-- Thường đơn hàng được nhận dù trong kho có đủ hàng hay chưa. Nên việc kiểm tra hàng âm, làm cho việc đặt hàng khó khăn hơn. Có cách nào hay để xử lý nó không?
+-- Cập nhật nguồn phiếu xuất nhập cho đầy đủ, có xuất dùng và xuất nhập gia công nữa(Xuất gia công được tính đơn giản, gom các sản phẩm trước thành các sản phẩm sau thôi, không chi phí khác)
+- Module SAL
+-- Đổi chức "đơn bán hàng" thành "báo giá"
+-- Chức năng bán hàng chỉ liên quan xuất hóa đơn bán, chứ không phải chức năng liên quan hóa đơn đỏ(không có trong phạm vi dự án)
+-- Báo cáo tách bạch Trả Hàng và công nợ giúp nhé.
+-- Trong báo cáo bỏ theo dõi tuổi nợ, Thêm doanh thu theo nhân viên.
+- Module PUR
+-- Chức năng PUR-PO được cập nhật lại hoàn toàn mới như sau:
+--- Nhân viên sẽ lập phiếu danh sách các hàng cần mua.
+--- Quản lý sẽ xem tổng hợp các hàng cần mua và click vào một nhóm hàng theo một nhà phân phối thành PO.(có thể chỉnh sửa)
+--- Hủy đơn hoặc chuyển qua hóa đơn.
+-- Chức năng báo cáo chỉ xem báo cáo công nợ là ổn.
+Module FND
+- Thu chi tiền mặt, không cầ FND-CP-04 duyệt phiếu chi
+- Thu/chi có cả ngân hàng nữa, nên nên phải làm thêm cho đầy đủ
+- Bỏ tạm ứng vì nó nằm trong phiếu chi/thu rồi
+- Bỏ dối chiếu ngân hàng, chỉ giữ các báo cáo RPT
+Module PRL
+- Đổi hợp đồng lao động thành Cấu trúc lương 
+- Phân BHXH và tạm ứng có Có cả Thuế TNCN
+Một số các điều kiện khác:
+- Một số quy trình gộp nếu có thể hãy tự động hóa hết, như nghiệp vụ chuyển qua hóa đơn có tạo phiếu xuất kho và hóa đơn, bán hàng tiền mặt thì có tạo luôn xuất kho + phiếu thu. Kiểm tra hết để tự động hóa quy trình.
+- BUS nó có đảm bảo "Xử lý lỗi Eventual Consistency" không
+Module Notification:
+- Thêm mới module này.
+- Làm sao thiết kế module này đây?
+- Notification có nhanh được không, có sử dụng cơ chế BUS được không?
+- Notification cấu hình dựa trên gì
+- Cấu hình người nhận notification
+III. Phân tích
+- Dựa vào mục I và II là cơ sở
+- Dựa vào tri thức của bạn đang có
+- Điều chỉnh tập tài liệu cho phù hợp với yêu cầu
+- Các phân tích, điều chỉnh phải ưu tiên tính đúng đắn, sau đó mới tới tính linh hoạt.
+IV. Xuất các báo cáo cập nhật
+- Tiến hành cập nhật các file trong folder: report\general\v1_1
+- Nơi lưu trữ file đã cập nhật: report\general\v1_1_2

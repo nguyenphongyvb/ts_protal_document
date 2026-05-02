@@ -1,0 +1,31 @@
+viết module user
+I. Tham khảo
+xem report\general\software_report_v3.md và report\general\database_report_v3.md, report\general\api_report_v2.md
+II. một số phân tích:
+- User là người nội bộ dùng hệ thống
+- Quản lý phân quyền theo 3 cấp: module, feature, action (quyền này có thể mở rộng tùy vào số lượng module được tích hợp trong hệ thống)
+- Một user nên mapping với một profile(vì profile có thể không phải là của một users hệ thống mà có thể của các đơn vị khác. một profile có )
+- một profile có thể là khách hàng, nhà cung cấp, đơn vị vận chuyển(có thể không phải là user). Mình đang phân vân là cái vai trò nên xét ở đây hay là tách riêng ở các module khác sau.(ví dụ: nếu có đơn nhập, có thể tính là nhà cung cấp.
+- Tenant có quyền riêng và quyền mạnh nhất của một user là full permission của tenant mà mình thuộc về.
+- một nhân viên có thể thuộc về nhiều tenant.
+- Hệ thống có cấp API cho một số người dùng khác nữa theo report\general\api_report_v2.md, nên có cơ chế xác thực cho nó
+III. Phân tích
+- bạn căn cứ vào mục 1 và mục 2 để phân tích ra giải pháp toàn vẹn
+- dựa vào tri thức quy chuẩn mà bạn đang có để điều chỉnh, bổ xung thêm cho đầy đủ.
+- hãy phân tích và đưa ra những thứ sau(thiết kế hướng đối tượng):
+--mô tả lại chi tiết chức năng người dùng.
+--bảng phân tích nghiệp vụ và các ràng buộc
+--quy trình của chức năng này
+-- các hàm logic tính toán nếu có.
+--các đối tượng liên quan, thành phần mỗi đối tượng và mối tương quan giữa chúng.
+--cơ sở dữ liệu chi tiết. bảng biểu, quan hệ, ràng buộc, và đánh giá chuẩn
+--các trường hợp kiểm thử cho module này.
+--phân tích permission của module theo các cấp module, chức năng, hành động(event?) để sau này tích hợp auditlog.
+
+IV. Xuất report
+folder luu trữ: report\modules\user\v1_1 cho _v1, phân bổ vào các file (bạn có thể đề xuất thêm các file khác nếu thấy cần thiết)
+- Tài liệu mô tả về các chức năng module và quy trình và ràng buộc chức năng, phân tích quyền.
+- Tài liệu lớp đối tượng.
+- Tài liệu phân tích nghiệp vụ và các ràng buộc, logic tính toán.
+- Tài liệu thiết kế cơ sở dữ liệu và đánh giá chuẩn.
+- Tàu liệu về kiểm thử

@@ -1,0 +1,19 @@
+I. cập nhật api_report, thêm một số yêu cầu
+- Đọc file report\api_report_v1.md
+- Chỉnh sửa tên các trường api phù hợp, vì api sắp tới cấp là của hệ thống hiện tại(report\database_report_v2.md, report\software_report_v2.md) - tên các trường không nên để thương hiệu để tiện sử dụng sau này. 
+- Api phải cung cấp đầy đủ thời gian sao đó, để bên nhận biết response nào trước sau mà cập nhật cho đúng thứ tự.
+==========
+II. Chỉnh sửa tuyetson.vn
+- xem references\app và references\resources để hiểu source tuyết sơn
+- xem references\ho45932_home.sql để hiểu cấu trúc dữ liệu tuyết sơn
+- Dựa những chỉnh sửa trên API ở mục I, đề xuất các chỉnh sửa ở code và dữ liệu ở tuyetsonvn
+=========
+III. Lấy dữ liệu
+- references\kiotapi.docx
+- Hiện tại có nhu cầu lấy toàn bộ dữ liệu của mình trên kiotviet về thông qua API.
+- Đề xuất cách thức lấy để cập nhật vào database hệ thống hiện tại (report\database_report_v2.md, report\software_report_v2.md).
+=========
+IV. báo cáo
+- Từ I, cập nhật report\api_report_v2.md: chỉnh sửa api_report_v1.md để phù hợp với các yêu cầu mới
+- Từ II, cập nhật report\tuyetson_source_report_v1.md: đánh giá phù hợp, các điểm chỉnh sửa bổ xung, và chi tiết tiến hành để sau này triển khai.
+- Từ III, cập nhật report\tuyetson_migration_report_v1.md: mô tả đầy đủ điểm chính, chi tiết các việc cần làm.

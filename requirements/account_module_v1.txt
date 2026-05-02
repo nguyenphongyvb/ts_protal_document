@@ -1,0 +1,36 @@
+I. Tham khảo logic
+- report\database_report_v3.md
+- report\software_report_v3.md
+- Thông tư số 99/2025/TT-BTC hướng dẫn Chế độ kế toán doanh nghiệp.(online)
+II. Đặt tả một sô chức năng thêm
+- Bảng dữ liệu nên có prefix cho module.
+- Danh sách các loại tài khoản
+- Danh Sách loại nghiệp vụ transaction_types.
+- Mapping loại nghiệp vụ với các tài khoản, gồm hai loại nợ và có. mỗi loại nợ có, phải chứa ít nhất một tài khoản liên quan đến nghiệp vụ để lựa chọn.
+- Bảng nghiệp vụ thực tế transactions. nếu có sổ cái rồi có cần không?
+- Quy tắc:
+--Nhập đầu kỳ khi sử dụng phần mềm.
+--Chỉ Tính toán phát sinh trong kỳ trong tháng.
+---khi lấy kết toán tổng hợp, ta tính trên chỉ cần cộng đầu kỳ với trong kỳ liên quan(ví dụ: số dư đầu năm. tính tháng 2, thì đầu kỳ là cuối kỳ tháng 1 + trong kỳ tháng 2. theo quý thì 3 tháng, năm thì 12 thàng).
+---khi thêm,xóa sửa một nghiệp vụ liên quan đến kỳ nào thì phải tính toán lại trong kỳ của kỳ đó.(đảm bảo nhất quán)
+---một nghiệp vụ, nợ có buộc phải cùng amount. và phải đảm bảo transaction cho nó cùng sảy ra.(đảm bảo nhất quán)
+III. Phân tích
+- dựa vào tài liệu tham khoản
+- dựa vào các logic costomize
+- dựa vào tri thức quy chuẩn mà bạn đang có để điều chỉnh, bổ xung thêm cho đầy đủ.
+- hãy phân tích và đưa ra những thứ sau(thiết kế hướng đối tượng):
+--mô tả lại chi tiết chức năng kế toán.
+--bảng phân tích nghiệp vụ và các ràng buộc
+--quy trình của chức năng này
+--các đối tượng liên quan, thành phần mỗi đối tượng và mối tương quan giữa chúng.
+--cơ sở dữ liệu chi tiết. bảng biểu, quan hệ, ràng buộc, và đánh giá chuẩn
+--các trường hợp kiểm thử cho module này.
+--phân tích permission của module theo các cấp module, chức năng, hành động(event?) để sau này tích hợp auditlog.
+
+IV. Xuất report
+folder luu trữ: report\modules\accounts cho _v1, phân bổ vào các file (bạn có thể đề xuất thêm các file khác nếu thấy cần thiết)
+- Tài liệu mô tả về các chức năng module và quy trình và ràng buộc chức năng, phân tích quyền.
+- Tài liệu lớp đối tượng.
+- Tài liệu phân tích nghiệp vụ và các ràng buộc
+- Tài liệu thiết kế cơ sở dữ liệu và đánh giá chuẩn.
+- Tàu liệu về kiểm thử

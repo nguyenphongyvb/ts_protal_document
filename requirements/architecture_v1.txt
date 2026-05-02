@@ -1,0 +1,35 @@
+Thiết kế ứng dụng
+I. Đặc tả dự án
+- Đọc report\general\v_1_1_3
+II. Yêu cầu
+- Dự án được xây dựng thành 2 khối:
+-- Khối 1: backend chịu trách nhiệm xử lý nghiệp vụ và cung cấp API cho Front end (internal API) và cũng như các ứng dụng thứ 3 (Public API).
+-- Khối 2: Front end, là hệ thống quản lý nội bộ, nơi người dùng sử dụng ứng dụng
+
+- Yêu cầu thiết kế Khối 1:
+-- Thiết kế theo định dạng module, mỗi module chỉ nói chuyện với nhau qua interface, nơi được mở cho các module tương tác với nhau.
+-- Mỗi module được lựa chọn tích hợp hay tách rời thành microservice, interface có 2 lựa chọn là qua internal hoặc qua api.
+-- Có một lớp ứng dụng chung mà tại đó, cài đặt các thứ mà các module đều sửa dụng.
+-- Có một lớp ứng dụng tìm kiếm, app dụng cho các module, tại đó ta có thể cho người dùng tìm kiếm search theo keyword, hay fillter, keyword tìm theo mapping theo trọng số gần giống nhất
+-- Tách API cho ứng dụng nội bộ và public API ra riêng.
+-- Các module dường như là một khối độc lập các thành phần từ Router, Controller, Service, Data....
+-- Có một lớp chịu trách nhiệm tích hợp các module lại với nhau.
+-- Phân tích giải pháp cho database first hay sử dụng migrate(dường như db cần có sài procedure và transactions).
+-- Có các lớp và cách thức kiểm tra xác thực và phân quyền cho user.
+
+- Yêu cầu thiết kế Khối 1:
+-- Thiết kế như một portal.
+-- Mỗi user chỉ hiển thị nhưng thứ mà họ có quyền xem.
+-- Xác định những màn hình chính cho ứng dụng, theo cấu truc phân quyền Module -> feature -> action.
+-- Thiết kế giao diện linh động, dễ sử dụng.
+-- Cho cả mobile và destop.
+
+III. Phân tích
+- DỰa và mục I và mục II.
+- Dựa vào kiến thức chuyên môn và am hiểu trong lĩnh vực này mà bạn có.
+- Phân tích kiến trúc phù hợp cho 2 Khối
+- Đề xuất Công nghệ phù hợp cho 2 khối.
+
+IV. Báo cáo
+- Nơi lưu trữ: report\architecture\v1_1_1
+- Gồm 2 file cho khối 1 và 2.

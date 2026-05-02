@@ -1,0 +1,23 @@
+I. Tham khảo
+Xem report\modules 
+II. Các yêu cầu chú ý:
+- Một User phải thuộc về một profile
+- Một profile có thể là user, hoặc là các đối tượng trong soft(khách hàng, nhà cung cấp, đơn vị vận chuyển, nhân viên)
+- Một profile có thể là một hoặc nhiều loại partner: khách hàng, nhà cung cấp, đơn vị vận chuyển, nhân viên
+- Một profile có thể là một cá nhân hoặc tổ chức
+- Các module sale/purchase/lương/shipping... có thể lấy danh sách khách hàng từ profile có loại là khách hàng/nhà cung cấp/nhân viên/đơn vị vận chuyển.
+- kiểm tra tổng hợp quyền của các module theo ba cấp: module->feature->action
+- Viết thêm module về audit log
+- đang phân vân mỗi module sẽ có log tạm lại action, và gởi qua audit bằng lịch, có xác nhận đã gởi được hay chưa(bạn có thể gợi ý thêm cho chuẩn chỉ)
+- Kiểm tra tổng hợp về các nghiệp vụ 
+- Kiểm tra tổng hợp về các sự kiện -> nếu một sự kiện liên quan đến 2 nghiệp vụ thì đảm bảo sảy  ra cả hai.
+- Các nghiệp vụ sảy ra phải logic, như sale có liên quan đến xuất kho không, và khi tạo đơn bán, sales sẽ là nơi điều chỉnh tài khoản kho hay sao.
+- Kiểm tra và đảm bảo các ràng buộc như: quỹ phải khớp với tài khoản kế toán, công nợ, kho cũng thế.....
+- Các bảng cơ sở dữ liệu phải có prefix.
+III. Phân tích
+- Dựa vào I và II để lấy cơ sở phân tích
+- Một số phân thiết kế chưa hợp lý có thể chỉnh sửa bổ xung sao cho hợp lý.
+
+IV. Báo cáo tổng hợp
+- Tổng hợp lại và lưu các báo cáo tại: report\general\v1_1
+- Các báo cáo nên trình bày một cách chuẩn tắc và rõ ràng.

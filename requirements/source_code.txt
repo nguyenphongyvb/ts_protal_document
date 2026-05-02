@@ -1,0 +1,11 @@
+Đọc tất cả các file trong report\general\v_1_1_5 và folder con của nó
+Đọc tất cả các file trong report\architecture\v1_1_2
+ĐỌc tất cả các file trong report\source_design
+
+Yêu cầu
+- Viết source code cho khối backend
+-- tạo source code
+-- tạo dữ liệu
+-- tạo các thủ tục nếu có
+-- viết hướng dẫn triển khai
+- Viết source code cho khối frontend và hướng dẫn triển khai

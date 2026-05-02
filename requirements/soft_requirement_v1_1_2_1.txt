@@ -1,0 +1,22 @@
+I. Version hiện tại
+- đọc report\general\v1_1_2\modules\pur\v1_1_2, report\general\v1_1_2\full
+
+II. Cập nhật thêm
+Module pur:
+- Nhân viên gởi đề xuất nhập.
+- danh sách mà quản lý thấy sẽ hiển thị của toàn bộ nhân viên, danh sách record là danh sách của từng phiếu yêu cầu của nhân viên.
+- khi mà quản lý click vào một list các record nhập hàng, và chọn lập PO:
+-- chuyển qua PO với các record đã chọn.
+-- cho phép thực hiện chỉnh thêm xóa sản phẩm, sl sản phẩm (đôi khi muốn nhập thêm chả hạn).
+-- Sau khi quản lý chọn lập PO, sẽ thông báo là hàng đang được nhập ở record của phiếu yêu cầu tưng ứng và list danh sách. (Kèm số lượng, đô khi hàng nhập không đủ)
+-- Sau khi lập phiếu nhập kho thì các record yêu cầu tương ứng chuyển từ đang nhập thành đã nhập hàng.
+- PO con được lập trực tiếp mà không cần phải thông qua phiếu yêu cầu.
+
+III. Phân thích
+- Dựa vào mục I và II.
+- Dựa vào tri thức của bạn
+- Chỉnh sửa lại module pur nhé.
+
+IV. Cập nhật report
+- Các File cập nhật được tạo mới và lưu ở report\general\v_1_1_3
+- Cập nhật module pur và file report\general\v1_1_2\full\full_system_functional_spec.md (không cập nhật trên file mà lưu ở folder đã quy định nhé)

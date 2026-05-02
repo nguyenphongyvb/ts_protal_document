@@ -1,0 +1,25 @@
+<section class="list_filter_box">
+    <div class="list_filter_search">
+        <input type="text" class="list_filter_search_input" id="list_filter_search_input" name="list_search" placeholder="nhập từ khóa..." value="{{$listConfig->keyword}}">
+        <button type="button" class="list_filter_search_button" id="list_filter_search_button">Tìm</button>
+    </div>
+    @if(isset($groupLv1s))
+        <div class="list_filter_group">
+            <select name="list_filter_group_lv1" id="list_filter_group_lv1">
+                <option value= "">Group Lv1...</option>
+                @foreach($groupLv1s as $groupLv1)
+                    @if(isset($listConfig->groups['lv1']))
+                        @if($listConfig->groups['lv1'] == $groupLv1->id_kiotviet)
+                            <option value="{{$groupLv1->id_kiotviet}}" selected>{{$groupLv1->title}}</option>
+                        @else
+                            <option value="{{$groupLv1->id_kiotviet}}">{{$groupLv1->title}}</option>
+                        @endif
+                    @else
+                        <option value="{{$groupLv1->id_kiotviet}}">{{$groupLv1->title}}</option>
+                    @endif
+                @endforeach
+            </select>
+        </div>
+    @endif
+</section>
+@include('admin.components.scripts.list_filter')

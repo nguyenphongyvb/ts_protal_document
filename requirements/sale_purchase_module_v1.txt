@@ -1,0 +1,37 @@
+viết module purchase, sales, và shipping, cash, payroll
+I. Tham khảo
+xem report\general\software_report_v3.md và report\general\database_report_v3.md
+II. một số phân tích:
+- tên cơ sở dữ liệu chứa prefix
+- nghiệp vụ bán hàng và nghiệp vụ mua hàng có liên quan đến kế toán không, khi nó chỉ làm tăng/giảm kho? và khoản phải thu, phả trả?
+- nếu không liên quan thì flow sao cho ổn
+- Bán và mua đều có mua/bán tiền mặt thì liên quan kho và quỹ.
+- như vậy bán mua, là nơi kích hoạt sự kiện thôi hay sao?
+- module khi đơn bán hàng lập ra rồi, thì có liên quan đến vận chuyển, vận chuyển có kích hoạt nghiệp vụ liên quan đến kế toán không? quản lý công nợ nữa
+- Lương thì có liên quan không, khi có tạm ứng và công nợ lương nhân viên, theo tính lương,
+- những module này chưa rõ ràng nên bạn có gì góp ý viết thêm cho ổn nhé
+III. Phân tích
+- bạn căn cứ vào mục 1 và mục 2 để phân tích ra giải pháp toàn vẹn
+- dựa vào tri thức quy chuẩn mà bạn đang có để điều chỉnh, bổ xung thêm cho đầy đủ.
+- hãy phân tích và đưa ra những thứ sau(thiết kế hướng đối tượng):
+--mô tả lại chi tiết chức năng người dùng.
+--bảng phân tích nghiệp vụ và các ràng buộc
+--quy trình của chức năng này
+-- các hàm logic tính toán nếu có.
+--các đối tượng liên quan, thành phần mỗi đối tượng và mối tương quan giữa chúng.
+--cơ sở dữ liệu chi tiết. bảng biểu, quan hệ, ràng buộc, và đánh giá chuẩn
+--các trường hợp kiểm thử cho module này.
+--phân tích permission của module theo các cấp module, chức năng, hành động(event?) để sau này tích hợp auditlog.
+
+IV. Xuất report
+folder luu trữ: 
+report\modules\purchase\v1_1, 
+report\modules\sales\v1_1, 
+report\modules\shipping\v1_1, 
+report\modules\cash\v1_1,
+report\modules\payroll\v1_1 cho _v1, 
+- phân bổ vào các file (bạn có thể đề xuất thêm các file khác nếu thấy cần thiết)
+- 01_functional_spec_v1.md: Tài liệu mô tả về các chức năng module và quy trình và ràng buộc chức năng, phân tích quyền.
+- 02_object_model_v1.md: Tài liệu lớp đối tượng.
+- 03_business_analysis_v1.md: Tài liệu phân tích nghiệp vụ và các ràng buộc, logic tính toán.
+- 04_database_design_v1.md: Tài liệu thiết kế cơ sở dữ liệu và đánh giá chuẩn.

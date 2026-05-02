@@ -1,0 +1,18 @@
+I. Tài liệu tham khảo
+- đọc hết các file và folder trong report\general\v_1_1_3
+- đọc hết các file và folder trong report\architecture\v1_1_2
+II. Mục tiêu
+- Backend
+-- Mô tả tất cả các file của bộ source backend.
+-- Mô tả tất cả các hàm cơ bản nhất của các file
+-- Mô tả các interface quan trọng của dự án
+- Frontend
+-- Mô tả tất cả các file của bộ source backend.
+-- Mô tả tất cả các hàm cơ bản nhất của các file
+-- Mô tả các interface quan trọng của dự án
+III. Phân tích
+- Kết quả là tài liệu nền để viết code chi tiết của 2 khối 
+- Dựa vào I và II, Dựa vào kiến thức của bạn, hãy thiết kế các lớp và thành phần của nó sao cho hợp lý nhất
+IV. report
+Folder lưu báo cáo: report\source_design
+Xuất báo cáo vào folder này

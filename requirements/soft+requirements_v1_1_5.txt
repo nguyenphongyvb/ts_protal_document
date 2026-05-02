@@ -1,0 +1,16 @@
+I Tài liệu tham khảo
+- đọc thật kỹ các file trong report\general và trong các folder con của nó.
+II. yêu cầu chỉnh sửa
+- Về nhân viên giao vận vẫn phải liên kết qua profile chứ không phải user
+- Về BHXH và thuế TNCN, các mức được cấu hình được nhé, nhưng có thể tạo mặt định ban đầu
+- Chi nhánh thuộc tổ chức rồi, một chi nhánh không có chi nhánh con.
+- Module INV, sản phẩm có hình ảnh, db lưu url ảnh, còn ảnh có thể lưu ở ngoài(dùng external api) hoặc trong server(internal API) nhé
+- Module SAL, tách trả hàng và công nợ là 2 chức năng nhé
+- Module BUS, đảm bảo các giao tác trong 1 event phải luôn sảy ra đồng thời, và phải đảm bảo toàn vẹn dữ liệu và sảy ra không stack.
+- Module PUR, PUR-AGG-01, mỗi dòng không phải mỗi phiếu, bảng quản lý là tổng hợp các item của nhân viên luôn, tích vào các sản phẩm chung 1 PO để lập PO, bảng này là tổng hợp toàn bộ Items trong các phiếu yêu cầu của nhân viên.
+III. Yêu cầu về cập nhật tài liệu:
+- Dựa vào I và II. Lập tài liệu cho version mới, Version phải full đầy đủ thông tin(không có kiểu như xem version trước.)
+- Nhắc lại lần nữa, tài liệu mới là tài liệu chứa đầy đủ thông tin trong các file.
+- Xem kỹ lại file db để cập nhật cho đủ bảng và đủ trường nhé.
+IV. report
+- Cập nhật và lưu trữ những báo cáo mới vào folder report\general\v_1_1_5

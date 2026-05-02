@@ -1,0 +1,36 @@
+I. Version hiện tại
+- đọc report\general\v1_1_2
+II. Cập nhật thêm
+- Module sal: 
+-- các loại bán hàng có nhiều loại và nó liên quan đến các nghiệp vụ khác nhau, những loại như vậy nên thiết kế bảng bieur sao đó cho phù hợp:
+--- bán hàng dịch vụ, thương mại
+--- bán hàng tiền mặt, ngân hàng hay công nợ
+--- bán hàng tại chỗ hay qua vận chuyển
+-- Một số cách phân khác bạn có thể bổ xung nếu thấy thiếu.
+-- Đối với bán hàng dịch vụ, có sự tham gia của nhân viên kinh doanh và nhân viên kỹ thuật nữa.
+-- Có thống kế doanh số của nhân viên kinh doanh và nhân viên kỹ thuật.
+- Module pur:
+-- mua hàng cũng có nhiều loại:
+--- Mua hàng tiền mặt hay ngân hàng hay công nợ
+--- mua hàng có vận chuyển hoặc không có vận chuyển.
+- Module shp:
+--- vận chuyển có vận chuyển bên ngoài hay nhân viên vận chuyển
+- Module prl:
+--- có kiểm tra thêm phần lương giao vận của nhân viên.
+--- đối với bán hàng dịch vụ: có sự tham gia
+- Module acc:
+-- xem xem có các nghiệp vụ bổ xung nào không
+III. Phân thích
+- Dựa vào mục I và II.
+- Dựa vào tri thức của bạn về loại ứng dụng này.
+- Cập nhật những điều kiện mục 2.
+- Rà soát lại tất cả Module xem hợp lý chưa, nếu chưa, có thể cân nhắc bổ xung.
+- Nội dung report mục 4 là đầu vào cho nhiều bước tiếp theo (nên viết thật kỹ giúp mình), bao gồm:
+-- Product Owner Duyệt. 
+-- Bộ phận thiết kế giao diện(màn hình ứng dụng)
+-- Bộ phận thiết kế kiến trúc phần mềm và xây dựng cấu trúc ứng dụng.
+-- Bộ phận kiểm thử
+
+IV. Cập nhật report
+- Các File cập nhật được tạo mới và lưu ở report\general\v_1_1_3
+- Xem và cập nhật đầy đủ nhất có thể (Lưu ở thư mục mới ở hàng trên) các file của report\general\v1_1_2 

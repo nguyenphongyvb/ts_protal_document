@@ -1,0 +1,41 @@
+I. mô tả dự án:
+1. chức năng về nghiệp vụ kế toán.
+- Thiết kế ở mức đáp ứng cho các nghiệp vụ tương ứng có liên quan dự án.
+- Ở các module, sẽ phát sinh các sự kiện, liên quan đến các nghiệp vụ, mỗi nghiệp vụ liên quan đến các tài khoản nợ/có cụ thể
+- Mapping làm sao để cấu trúc dữ liệu đáp ứng được chức năng này.
+2. chức năng kho
+- Liên quan đến danh mục sản phẩm, sản phẩm master, sản phẩm theo thuộc tính, sản phẩm theo unit,
+- chi nhánh, tồn kho, giá, sổ giá, đơn vị tính và quy đổi, hình ảnh, giá vốn
+- nhập kho
+- xuất kho
+- xuất tồn kho
+3. chức năng bán hàng
+- đặt hàng
+- bán hàng
+- thanh toán
+- trả hàng bán
+- công nợ khách hàng
+4. chức năng mua hàng
+- đặt hàng
+- mua hàng
+- thanh toán
+- trả hàng mua
+- công nợ nhà cung cấp
+5. quỹ
+- loại quỹ: tiền mặt, ngân hàng
+- xuát quỹ
+- nhập quỹ
+6. người dùng
+- hồ sơ người dùng
+- vai trò
+- quyền
+7. audit
+- lưu các action trên hệ thống và người thực hiên...
+======
+
+II. tham khảo misats.sql để xem cấu trúc dữ liệu
+
+===
+III. bạn có thể góp ý thêm để hoàn thiện các chức năng sao cho nó chuyên nghiệp và đầy đủ hơn.
+====
+IV. Lập một file report để mô tả cụ thể về phần mềm mày.
